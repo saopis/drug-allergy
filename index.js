@@ -69,7 +69,7 @@ async function drugallergy_first_sync() {
         console.log('====================================');
         return { status: 'success', message: 'First sync drug allergy completed successfully.', start, end };
     } catch (error) {
-        console.log(error);
+        console.error(error);
     }
 }
 
@@ -129,7 +129,7 @@ async function drugallergy_sync() {
         console.log('====================================');
         return { status: 'success', message: 'Sync drug allergy completed successfully.', start, end };
     } catch (error) {
-        console.log(error);
+        console.error(error);
     }
 }
 
@@ -190,7 +190,7 @@ async function syncHN() {
         return { status: 'success', message: 'Sync HN completed successfully.', start, end };
 
     } catch (error) {
-        console.log(error);
+        console.error(error);
     }
 }
 
@@ -223,5 +223,6 @@ app.get('/status', (req, res) => {
 
 app.listen(PORT, async () => {
     console.log(`Server is running on port ${PORT}`);
+    console.log(`Hospital Code: ${HPCODE}`);
     await drugallergy_first_sync();
 });
