@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการไม่ sync | แพ้ยา</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-brand">ระบบจัดการแพ้ยา</div>
+        <div class="nav-links">
+            <a href="/">รายชื่อผู้ป่วย</a>
+            <a href="/logs">Sync Log</a>
+            <a href="/excludes" class="active">รายการไม่ sync</a>
+            <a href="/permissions">จัดการสิทธิ์</a>
+            <span class="nav-user" id="navUser"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">ออกจากระบบ</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">รายการไม่ sync</h1>
+        <p class="page-sub">รายการแพ้ยาที่ข้ามตอนดึงจาก Central มาเก็บใน hos (ตาราง sync_excluded)</p>
+
+        <div class="toolbar">
+            <button type="button" class="btn" id="refreshExcludesBtn">รีเฟรช</button>
+        </div>
+
+        <div class="panel">
+            <div id="listError" class="error-banner" hidden></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>HN</th>
+                            <th>ชื่อ-สกุล</th>
+                            <th>CID</th>
+                            <th>ยาที่ข้าม</th>
+                            <th>บันทึกเมื่อ</th>
+                            <th>โดย</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="excludesTableBody">
+                        <tr class="no-click"><td colspan="7" class="loading">กำลังโหลด...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="undoConfirmModal" role="dialog" aria-modal="true">
+        <div class="modal" style="max-width: 440px;">
+            <div class="modal-header">
+                <div>
+                    <h2>ยืนยัน Undo</h2>
+                    <div class="meta" id="undoConfirmMeta"></div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="undoCancelBtn">ปิด</button>
+            </div>
+            <div class="modal-body" style="padding: 1rem 1.1rem;">
+                <p id="undoConfirmText" style="margin: 0 0 1rem; color: var(--muted); line-height: 1.5;"></p>
+                <div class="allergy-actions" style="justify-content: flex-end;">
+                    <button type="button" class="btn btn-ghost btn-sm" id="undoCancelBtn2">ยกเลิก</button>
+                    <button type="button" class="btn btn-sm" id="undoConfirmBtn">Undo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/excludes.js"></script>
+</body>
+</html>

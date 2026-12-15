@@ -4,11 +4,10 @@ FROM node:20-alpine
 # ตั้ง timezone
 ENV TZ=Asia/Bangkok
 
-# ติดตั้ง tzdata และตั้ง timezone
-RUN apk add --no-cache tzdata && \
+# tzdata + build tools สำหรับ better-sqlite3
+RUN apk add --no-cache tzdata python3 make g++ && \
     cp /usr/share/zoneinfo/$TZ /etc/localtime && \
-    echo $TZ > /etc/timezone && \
-    apk del tzdata
+    echo $TZ > /etc/timezone
 
 # กำหนด Working Directory
 WORKDIR /app
@@ -16,20 +15,17 @@ WORKDIR /app
 # คัดลอกไฟล์ที่จำเป็น
 COPY package.json yarn.lock ./
 
-# copy asset files to a backup location in image
-# COPY ./assets ./assets-original
-
 # ติดตั้ง dependencies
-RUN yarn install
+RUN yarn install --frozen-lockfile || yarn install
 
 # ใช้ ARG เพื่อรับ NODE_ENV
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 
-# คัดลอกโค้ด (สำหรับ production เท่านั้น เพราะ dev จะใช้ mount)
+# คัดลอกโค้ด
 COPY . .
 
-# เปิดพอร์ต
+# เปิดพอร์ตภายใน container
 EXPOSE 5002
 
 CMD ["yarn", "start"]

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการสิทธิ์ | แพ้ยา</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-brand">ระบบจัดการแพ้ยา</div>
+        <div class="nav-links">
+            <a href="/">รายชื่อผู้ป่วย</a>
+            <a href="/logs">Sync Log</a>
+            <a href="/excludes">รายการไม่ sync</a>
+            <a href="/permissions" class="active">จัดการสิทธิ์</a>
+            <span class="nav-user" id="navUser"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">ออกจากระบบ</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">จัดการสิทธิ์</h1>
+        <p class="page-sub">เลือกผู้ใช้จาก opduser เพื่ออนุญาตให้เข้าสู่ระบบ</p>
+
+        <div class="toolbar">
+            <input type="search" id="userSearch" placeholder="ค้นหา loginname หรือชื่อ..." autocomplete="off">
+            <button type="button" class="btn" id="searchUserBtn">ค้นหา</button>
+        </div>
+
+        <div class="panel" style="margin-bottom: 1.25rem;">
+            <div id="opdError" class="error-banner" hidden></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>loginname</th>
+                            <th>ชื่อ</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="opdUserBody">
+                        <tr class="no-click"><td colspan="3" class="empty">พิมพ์คำค้นหาแล้วกดค้นหา</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2 class="page-title" style="font-size: 1.15rem;">ผู้มีสิทธิ์เข้าใช้งาน</h2>
+        <div class="panel">
+            <div id="permError" class="error-banner" hidden></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>loginname</th>
+                            <th>ชื่อ</th>
+                            <th>เพิ่มเมื่อ</th>
+                            <th>โดย</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="permBody">
+                        <tr class="no-click"><td colspan="5" class="loading">กำลังโหลด...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/permissions.js"></script>
+</body>
+</html>

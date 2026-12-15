@@ -11,6 +11,9 @@ const hosConfig = {
 };
 const hosConnectionPool = mysql.createPool({
     ...hosConfig,
+    // HOSxP ใช้ tis620 — ข้อมูลไทยบางส่วนถูกเก็บเป็น UTF-8 ปนอยู่ ต้องถอดรหัสเพิ่มใน utils/hosText
+    charset: 'tis620',
+    timezone: '+07:00',
     waitForConnections: true,
     connectionLimit: 10,
     maxIdle: 10, // max idle connections, the default value is the same as `connectionLimit`
@@ -29,6 +32,8 @@ const centralConfig = {
 }
 const centralConnectionPool = mysql.createPool({
     ...centralConfig,
+    charset: 'utf8',
+    timezone: '+07:00',
     waitForConnections: true,
     connectionLimit: 10,
     maxIdle: 10, // max idle connections, the default value is the same as `connectionLimit`

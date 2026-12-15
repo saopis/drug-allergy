@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sync Log | แพ้ยา</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-brand">ระบบจัดการแพ้ยา</div>
+        <div class="nav-links">
+            <a href="/">รายชื่อผู้ป่วย</a>
+            <a href="/logs" class="active">Sync Log</a>
+            <a href="/excludes">รายการไม่ sync</a>
+            <a href="/permissions">จัดการสิทธิ์</a>
+            <span class="nav-user" id="navUser"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">ออกจากระบบ</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">ประวัติระบบ</h1>
+        <p class="page-sub">ลบอัตโนมัติเมื่อเกิน 3 เดือน</p>
+
+        <div class="toolbar">
+            <button type="button" class="btn" id="syncNowBtn">Sync</button>
+            <button type="button" class="btn btn-ghost" id="refreshLogsBtn">รีเฟรช</button>
+            <span class="sync-countdown" id="syncCountdown">นับถอยหลังรอบถัดไป: --:--</span>
+        </div>
+
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="changes" role="tab" aria-selected="true">ประวัติการอัปเดทข้อมูล</button>
+            <button type="button" class="tab" data-tab="sync" role="tab" aria-selected="false">ประวัติการ Sync</button>
+        </div>
+
+        <div class="panel tab-panel active" id="panelChanges" data-panel="changes">
+            <div id="changesError" class="error-banner" hidden></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>เวลา</th>
+                            <th>การกระทำ</th>
+                            <th>ฐานข้อมูล</th>
+                            <th>ตาราง</th>
+                            <th>แหล่งที่มา</th>
+                            <th>HN</th>
+                            <th>CID</th>
+                            <th>ยา</th>
+                            <th>รายละเอียด</th>
+                            <th>โดย</th>
+                        </tr>
+                    </thead>
+                    <tbody id="changesTableBody">
+                        <tr class="no-click"><td colspan="10" class="loading">กำลังโหลด...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel tab-panel" id="panelSync" data-panel="sync" hidden>
+            <div id="listError" class="error-banner" hidden></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>เวลา</th>
+                            <th>ประเภท</th>
+                            <th>สถานะ</th>
+                            <th>เริ่ม</th>
+                            <th>สิ้นสุด</th>
+                            <th>ข้อความ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsTableBody">
+                        <tr class="no-click"><td colspan="6" class="loading">กำลังโหลด...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/logs.js"></script>
+</body>
+</html>

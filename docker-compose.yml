@@ -1,24 +1,23 @@
-version: '3.8'
-
 services:
   drug-allergy:
-    build: 
+    build:
       context: .
       args:
         - NODE_ENV=production
     restart: unless-stopped
     container_name: drug_allergy
     ports:
-      - "${PORT}:5002"
+      - "${PORT:-5002}:5002"
+    env_file:
+      - .env
     environment:
       - NODE_ENV=production
-      
+      - PORT=5002
     volumes:
       - .:/app
       - /app/node_modules
+      - drug_allergy_data:/app/data
     command: yarn start
-    networks:
-      - website_net
-networks:
-  website_net:
-    external: true
+
+volumes:
+  drug_allergy_data:

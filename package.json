@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "npx node index.js",
-    "dev": "npx nodemon index.js",
+    "start": "node index.js",
+    "dev": "nodemon index.js",
     "deploy": "pm2 start index.js --name \"drug allergy port 5002\" ",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -12,10 +12,14 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "better-sqlite3": "11.8.1",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dayjs": "^1.11.13",
     "dotenv": "^16.4.5",
     "express": "^4.20.0",
+    "express-session": "^1.19.0",
+    "iconv-lite": "^0.7.3",
     "mysql2": "^3.11.2",
     "node-cron": "^3.0.3",
     "nodemon": "^3.1.4"
