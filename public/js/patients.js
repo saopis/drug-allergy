@@ -1,4 +1,4 @@
-const hnSearch = document.getElementById('hnSearch');
+const patientSearch = document.getElementById('patientSearch');
 const searchBtn = document.getElementById('searchBtn');
 const tbody = document.getElementById('patientTableBody');
 const listError = document.getElementById('listError');
@@ -24,11 +24,11 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;');
 }
 
-async function loadPatients(hn = '') {
+async function loadPatients(q = '') {
     showError('');
     tbody.innerHTML = '<tr class="no-click"><td colspan="4" class="loading">กำลังโหลด...</td></tr>';
     try {
-        const qs = hn ? `?hn=${encodeURIComponent(hn)}` : '';
+        const qs = q ? `?q=${encodeURIComponent(q)}` : '';
         const { data } = await api(`/api/patients${qs}`);
         if (!data.length) {
             tbody.innerHTML = '<tr class="no-click"><td colspan="4" class="empty">ไม่พบข้อมูล</td></tr>';
@@ -124,7 +124,7 @@ modalBody.addEventListener('click', async (e) => {
                 body: JSON.stringify({ agent, agent_hex }),
             });
             await openAllergyModal(currentHn);
-            await loadPatients(hnSearch.value.trim());
+            await loadPatients(patientSearch.value.trim());
         } catch (err) {
             alert(err.message);
             deleteBtn.disabled = false;
@@ -144,7 +144,7 @@ modalBody.addEventListener('click', async (e) => {
                 body: JSON.stringify({ agent, agent_hex, cid }),
             });
             await openAllergyModal(currentHn);
-            await loadPatients(hnSearch.value.trim());
+            await loadPatients(patientSearch.value.trim());
         } catch (err) {
             alert(err.message);
             noSyncBtn.disabled = false;
@@ -157,14 +157,14 @@ modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
 });
 
-searchBtn.addEventListener('click', () => loadPatients(hnSearch.value.trim()));
-hnSearch.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') loadPatients(hnSearch.value.trim());
+searchBtn.addEventListener('click', () => loadPatients(patientSearch.value.trim()));
+patientSearch.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') loadPatients(patientSearch.value.trim());
 });
-hnSearch.addEventListener('input', () => {
+patientSearch.addEventListener('input', () => {
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
-        loadPatients(hnSearch.value.trim());
+        loadPatients(patientSearch.value.trim());
     }, 400);
 });
 

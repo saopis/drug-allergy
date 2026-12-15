@@ -8,7 +8,7 @@ const router = express.Router();
 
 router.get('/api/patients', requireLogin, async (req, res) => {
     try {
-        const hn = (req.query.hn || '').trim();
+        const q = (req.query.q || req.query.hn || '').trim();
         let sql = `
             SELECT
                 p.hn,
@@ -23,9 +23,20 @@ router.get('/api/patients', requireLogin, async (req, res) => {
         `;
         const params = [];
 
-        if (hn) {
-            sql += ' WHERE p.hn LIKE ?';
-            params.push(`%${hn}%`);
+        if (q) {
+            const like = `%${q}%`;
+            sql += `
+                WHERE (
+                    p.hn LIKE ?
+                    OR p.fname LIKE ?
+                    OR p.lname LIKE ?
+                    OR p.pname LIKE ?
+                    OR CONCAT(IFNULL(p.pname,''), IFNULL(p.fname,''), IFNULL(p.lname,'')) LIKE ?
+                    OR CONCAT(IFNULL(p.pname,''), IFNULL(p.fname,''), ' ', IFNULL(p.lname,'')) LIKE ?
+                    OR o.agent LIKE ?
+                )
+            `;
+            params.push(like, like, like, like, like, like, like);
         }
 
         sql += `
